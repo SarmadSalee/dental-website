@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { clinic, dentists } from "@clinic/shared";
+import { address } from "./address";
 
 /** The public address of the site. Search engines and share previews need it, so set MAIN_SITE_URL in .env. */
-export const siteUrl = (process.env.MAIN_SITE_URL || process.env.PUBLIC_URL || "http://localhost:3001").replace(/\/+$/, "");
+export const siteUrl = address(process.env.MAIN_SITE_URL, process.env.PUBLIC_URL);
 export const mainCity = clinic.locations[0].city;
 export const cities = [...new Set(clinic.locations.map((l) => l.city))].join(" and ");
 /** The dentists page stays out of search results until the placeholder names are replaced. */

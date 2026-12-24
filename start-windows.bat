@@ -6,9 +6,9 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-netstat -ano | findstr /r /c:":3001 .*LISTENING" /c:":4000 .*LISTENING" >nul
+netstat -ano | findstr /r /c:":3001 .*LISTENING" >nul
 if not errorlevel 1 (
-  echo The website is already running in another window, or another program is using port 3001 or 4000.
+  echo The website is already running in another window, or another program is using port 3001.
   echo Close that window, then run this again.
   pause
   exit /b 1

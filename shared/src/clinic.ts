@@ -5,8 +5,6 @@
  */
 export const clinic = {
   name: "Molar House",
-  /** The main website address. Links and emails use it. Set MAIN_SITE_URL in .env when it is live. */
-  mainSite: { label: "Main website", url: process.env.MAIN_SITE_URL || "http://localhost:3001" },
   /** A wide photo of your clinic for the main website, such as "/clinic.jpg" placed in site/public. Empty shows a drawing. */
   photo: "",
   phone: "+92 300 0000000",

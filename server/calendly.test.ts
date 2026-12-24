@@ -1,10 +1,9 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync } from "node:fs";
-import { createServer, type Server } from "node:http";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DatabaseSync } from "node:sqlite";
 
 /* A stand-in for Calendly, so the tests never touch a real account. */
 const U = "https://api.calendly.com/users/ME", T = "https://api.calendly.com/event_types/CALL";
@@ -34,21 +33,20 @@ const fake = createServer((req, res) => {
 });
 
 const dir = mkdtempSync(join(tmpdir(), "dental-cal-"));
-let server: Server, base = "";
+const base = "http://localhost:3001/api/bookings";
+let handle: typeof import("./app").handle;
 before(async () => {
   await new Promise<void>((ok) => fake.listen(0, "127.0.0.1", ok));
   Object.assign(process.env, {
-    SKIP_ENV_FILE: "1", DATA_DIR: dir, OUTBOX_DIR: join(dir, "outbox"), PUBLIC_URL: "http://localhost:3001", SAFEPAY_PUBLIC_KEY: "", SAFEPAY_SECRET_KEY: "", SMTP_HOST: "", BANK_IBAN: "",
+    DATA_DIR: dir, OUTBOX_DIR: join(dir, "outbox"), PUBLIC_URL: "http://localhost:3001", SAFEPAY_PUBLIC_KEY: "", SAFEPAY_SECRET_KEY: "", SMTP_HOST: "", TURSO_DATABASE_URL: "", BANK_IBAN: "",
     CALENDLY_TOKEN: "test-token", CALENDLY_EVENT: "https://calendly.com/me/call/", CALENDLY_API: `http://127.0.0.1:${(fake.address() as any).port}`,
   });
-  const { app } = await import("./app");
-  server = app.listen(0);
-  base = `http://127.0.0.1:${(server.address() as any).port}/api/bookings`;
+  ({ handle } = await import("./app"));
 });
-after(() => { server.close(); fake.close(); });
+after(() => { fake.close(); });
 
 const call = async (path: string, body?: unknown) => {
-  const r = await fetch(base + path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const r = await handle(new Request(base + path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
   return { status: r.status, data: (await r.json()) as any };
 };
 const image = "data:image/png;base64," + readFileSync(new URL("./test-signature.png", import.meta.url)).toString("base64");
@@ -76,8 +74,8 @@ test("times come from Calendly, and it hears about a booking only after payment"
   assert.equal(made[0].invitee.timezone, "Asia/Karachi");
   assert.ok(!JSON.stringify(made[0]).includes("Private note"));
   assert.match(clinicMail(paid.data.ref), /Added to your calendar/);
-  const row = new DatabaseSync(join(dir, "bookings.db")).prepare("SELECT * FROM bookings WHERE token = ?").get(t) as any;
-  assert.ok(row.signature.length > 100); assert.ok(row.terms_at); assert.match(row.calendly_event, /scheduled_events/);
+  const { byToken } = await import("./db"), row = (await byToken(t)) as any;
+  assert.ok(row.signature.byteLength > 100); assert.ok(row.terms_at); assert.match(row.calendly_event, /scheduled_events/);
 });
 
 test("a time booked on Calendly in the meantime is not charged", async () => {
@@ -96,10 +94,10 @@ test("if Calendly fails after payment, the booking stands and is added later", a
   assert.match(clinicMail(paid.data.ref), /Not added yet/);
   failWith = 0;
   const { byToken, update } = await import("./db"), { sweep } = await import("./confirm");
-  update(paid.data.ref, { calendly_next: 1 });
+  await update(paid.data.ref, { calendly_next: 1 });
   await sweep(); await sweep();
   assert.equal(made.length, 2);
-  assert.ok(byToken(t)!.calendly_event);
+  assert.ok((await byToken(t))!.calendly_event);
 });
 
 test("two people cannot hold the same Calendly time", async () => {

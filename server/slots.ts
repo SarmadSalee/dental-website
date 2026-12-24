@@ -12,7 +12,7 @@ const offsetMs = (() => {
 
 /** Calendly's open times, without the ones someone here is still paying for. */
 async function calendlyDays(exceptRef: string, fresh: boolean): Promise<SlotDay[]> {
-  const list = await openTimes(fresh), taken = takenSlots(exceptRef), days = new Map<string, SlotDay>();
+  const list = await openTimes(fresh), taken = await takenSlots(exceptRef), days = new Map<string, SlotDay>();
   for (const t of [...list].sort()) {
     const iso = new Date(Date.parse(t) + offsetMs).toISOString().slice(0, 19) + r.utcOffset, date = iso.slice(0, 10);
     if (!days.has(date)) days.set(date, { date, slots: [] });
@@ -24,7 +24,7 @@ async function calendlyDays(exceptRef: string, fresh: boolean): Promise<SlotDay[
 export async function openDays(exceptRef = "", fresh = false): Promise<SlotDay[]> {
   if (env.calendly) return calendlyDays(exceptRef, fresh);
   const now = Date.now();
-  const taken = takenSlots(exceptRef);
+  const taken = await takenSlots(exceptRef);
   const days: SlotDay[] = [];
   for (let i = 0; i <= r.daysAhead; i++) {
     const local = new Date(now + offsetMs + i * 86_400_000);

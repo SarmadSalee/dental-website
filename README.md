@@ -23,13 +23,14 @@ The clinic shown, "Molar House", is an example. Its name, contacts, prices, dent
 
 ## Built with
 
-Next.js, React and TypeScript for the site. Node.js, Express and SQLite for the API.
+One Next.js app in TypeScript holds both the website and its API. Bookings are stored in SQLite: a file on your computer, or [Turso](https://turso.tech) online.
 
 | Folder | What is in it |
 |---|---|
-| `site` | The website and booking pages |
-| `api` | Bookings, payments, calendar and emails |
-| `shared` | Clinic details, prices, terms and validation rules used by both |
+| `app` | The pages, and `app/api`, where every API request arrives |
+| `components`, `lib` | Parts of the pages |
+| `server` | Bookings, payments, calendar and emails |
+| `shared` | Clinic details, prices, terms, validation rules and fonts |
 
 ## Run it on your computer
 
@@ -46,21 +47,21 @@ On Windows you can double-click `start-windows.bat` instead of the last two comm
 
 Open http://localhost:3001 for the website and http://localhost:3001/book for the booking form.
 
-It starts in test mode: no money is taken, and emails are saved as `.eml` files in `api/outbox` instead of being sent.
+It starts in test mode: no money is taken, and emails are saved as `.eml` files in the `outbox` folder instead of being sent.
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Runs the site and API while you work on them |
+| `npm run dev` | Runs the site while you work on it |
 | `npm test` | Checks the booking rules |
 | `npm run build` | Checks the code and builds the site |
-| `npm start` | Runs the built site and API |
+| `npm start` | Runs the built site |
 
 ## Make it yours
 
 1. `shared/src/clinic.ts`: name, phone, email, addresses, hours, prices, consultation fee and call times. Set `photo` to show a real picture of the clinic in place of the drawing.
 2. `shared/src/site.ts`: the text of the website. The dentists are placeholders, and `standards` should list only what the clinic really does. Reviews stay hidden until you add real ones. Have a dentist check the guides and treatment pages.
 3. `shared/src/terms.ts`: sample terms. Have a lawyer review them, and change `termsVersion` when the wording changes.
-4. `site/app/globals.css`: colours, at the top of the file.
+4. `app/globals.css`: colours, at the top of the file.
 
 ## Settings
 
@@ -68,6 +69,8 @@ Copy `.env.example` to `.env`, fill in what you need, and restart the site.
 
 | Setting | What it is for |
 |---|---|
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | The online database. Needed on Vercel, empty on your computer. |
+| `DEMO_MODE` | `on` lets a public test site take pretend bookings. Leave empty on the real site. |
 | `CALENDLY_TOKEN`, `CALENDLY_EVENT` | Your Calendly access token and booking link. The token needs `users:read`, `event_types:read` and `scheduled_events:write`. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Sending email |
 | `CLINIC_EMAIL` | The clinic's inbox for new bookings |
@@ -76,11 +79,21 @@ Copy `.env.example` to `.env`, fill in what you need, and restart the site.
 | `PUBLIC_URL`, `MAIN_SITE_URL` | The https address of the site when it is live. Search results and share previews use it, so set it before `npm run build`. |
 | `GOOGLE_SITE_VERIFICATION` | The code from Google Search Console that proves the site is yours |
 
-## Put it online
+## Put it on Vercel
 
-The site needs a server that keeps its disk, such as a VPS, because bookings are stored in a file. Run `npm run build`, then `npm start`. The website runs on port 3001 behind your https proxy, and the API listens only on the same machine.
+1. On [vercel.com](https://vercel.com), choose **Add New > Project** and import this repository. Leave the build settings as they are.
+2. In the project, open **Storage**, add **Turso Cloud** and connect it to the project. Pick a region near Mumbai, where `vercel.json` runs the server. This sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`.
+3. Under **Settings > Environment Variables**, add the settings above. To try the site first, add only `DEMO_MODE` with the value `on`.
+4. Redeploy, because new settings only apply to new deployments.
 
-On a public address, test payments are off, and the API refuses to start without email and a way to take payment.
+Until the site has a database, email and a way to take payment, its pages work but booking says it is not open yet. The function log names what is missing.
+
+- Vercel's free Hobby plan is for personal, non-commercial use. A clinic that takes payments needs Pro.
+- Failed emails, and card payments where the patient closed the page, are picked up at the next visit to the booking API or once a day by the job in `vercel.json`. On Pro you can run it more often, such as `*/5 * * * *`.
+
+## Or on your own server
+
+Run `npm run build`, then `npm start`, on a server that keeps its disk. The site runs on port 3001 behind your https proxy. Bookings stay in `data/bookings.db` unless you set the Turso values.
 
 ## Search engines and sharing
 
@@ -90,7 +103,7 @@ After going live, add the site to [Google Search Console](https://search.google.
 
 ## Keep patient data private
 
-Bookings, signatures and health notes are stored in `api/data/bookings.db`. Back that file up and keep it private. It, the saved emails and `.env` are listed in `.gitignore`, so never force-add them.
+Bookings, signatures and health notes are stored in `data/bookings.db` on your computer, or in your Turso database online. Back them up and keep them private. The file, the saved emails and `.env` are listed in `.gitignore`, so never force-add them.
 
 ## Link straight to the form
 

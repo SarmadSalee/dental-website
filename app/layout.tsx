@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { clinic } from "@clinic/shared";
-import "../../shared/fonts/fonts.css";
+import "../shared/fonts/fonts.css";
 import "./globals.css";
 import "./landing.css";
 import "./motion.css";

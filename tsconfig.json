@@ -24,6 +24,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@clinic/shared": [
+        "./shared/src/index.ts"
       ]
     },
     "allowJs": true
@@ -36,6 +39,7 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "_to_delete"
   ]
 }

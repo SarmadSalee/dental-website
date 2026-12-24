@@ -17,7 +17,8 @@ type Mail = { to: string; replyTo?: string; subject: string; html: string; text:
 
 async function send({ tag, ...m }: Mail) {
   const info: any = await transport.sendMail({ from: env.mailFrom, ...m });
-  if (!env.smtp) {
+  if (!env.smtp && !env.outboxDir) console.log(`[mail] ${tag}: not sent, no mail server is set`);
+  else if (!env.smtp && env.outboxDir) {
     mkdirSync(env.outboxDir, { recursive: true });
     writeFileSync(join(env.outboxDir, `${tag}.eml`), info.message);
   }

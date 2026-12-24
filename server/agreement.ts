@@ -1,10 +1,9 @@
 import PDFDocument from "pdfkit";
-import { createRequire } from "node:module";
+import { join } from "node:path";
 import { callRules, clinic, formatSlot, pkr, treatmentName } from "@clinic/shared";
 import type { Booking } from "./db";
 
-const arabicFont = createRequire(import.meta.url).resolve(
-  "@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff");
+const arabicFont = join(process.cwd(), "assets/noto-naskh-arabic-arabic-400-normal.woff");
 const isArabic = (s: string) => /[\u0600-\u06FF]/.test(s);
 
 /** The signed copy both sides receive. */
@@ -55,7 +54,7 @@ export function agreementPdf(b: Booking): Promise<Buffer> {
     if (doc.y > 560) doc.addPage();
     doc.fillColor(ink).moveDown(0.6).font("Helvetica-Bold").fontSize(13).text("Signature").moveDown(0.3);
     const top = doc.y;
-    if (b.signature) doc.image(Buffer.from(b.signature), 56, top, { fit: [240, 80] });
+    if (b.signature) doc.image(Buffer.from(b.signature as ArrayBuffer), 56, top, { fit: [240, 80] });
     doc.moveTo(56, top + 86).lineTo(296, top + 86).strokeColor(blue).stroke();
     doc.y = top + 94;
     row("Signed by", b.signed_name ?? "");

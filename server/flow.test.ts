@@ -1,27 +1,21 @@
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Server } from "node:http";
 
 const dir = mkdtempSync(join(tmpdir(), "dental-"));
 Object.assign(process.env, {
-  SKIP_ENV_FILE: "1", DATA_DIR: dir, OUTBOX_DIR: join(dir, "outbox"), PUBLIC_URL: "http://localhost:3001",
-  SAFEPAY_PUBLIC_KEY: "", SAFEPAY_SECRET_KEY: "", SMTP_HOST: "", CALENDLY_TOKEN: "", BANK_NAME: "Test Bank", BANK_IBAN: "PK00TEST0000000000000000",
+  DATA_DIR: dir, OUTBOX_DIR: join(dir, "outbox"), PUBLIC_URL: "http://localhost:3001",
+  SAFEPAY_PUBLIC_KEY: "", SAFEPAY_SECRET_KEY: "", SMTP_HOST: "", TURSO_DATABASE_URL: "", CALENDLY_TOKEN: "", BANK_NAME: "Test Bank", BANK_IBAN: "PK00TEST0000000000000000",
 });
 
-let server: Server, base = "";
-before(async () => {
-  const { app } = await import("./app");
-  server = app.listen(0);
-  base = `http://127.0.0.1:${(server.address() as any).port}/api`;
-});
-after(() => server.close());
+const base = "http://localhost:3001/api";
+const { handle } = await import("./app");
 
 /** `from` is the visitor's address, because each address may only start a few bookings an hour. */
 const call = async (path: string, body?: unknown, from = "10.0.0.1") => {
-  const r = await fetch(base + path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json", "X-Forwarded-For": from }, body: JSON.stringify(body) });
+  const r = await handle(new Request(base + path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json", "X-Forwarded-For": from }, body: JSON.stringify(body) }));
   return { status: r.status, data: (await r.json()) as any };
 };
 const person = { name: "Sara Khan", phone: "0300 1234567", email: "sara@example.com", treatment: "filling", location: "city", teeth: [16, 16], notes: "Hurts when cold" };
@@ -77,7 +71,7 @@ test("bank transfer waits for the clinic, then confirms", async () => {
   const w = await call(`/bookings/${t}/pay`, { method: "transfer", reference: "FT12345" });
   assert.equal(w.data.step, "waiting");
   const { byToken } = await import("./db");
-  const key = byToken(t)!.clinic_key;
+  const key = (await byToken(t))!.clinic_key;
   assert.equal((await call(`/clinic/${key}/confirm`, {})).data.step, "confirmed");
   assert.equal((await call(`/clinic/${key}/release`, {})).status, 409);
   assert.ok(mails().includes(`${w.data.ref}-customer-confirmed.eml`));
@@ -86,7 +80,7 @@ test("bank transfer waits for the clinic, then confirms", async () => {
 test("an expired hold sends the patient back to pick a time and keeps the signature", async () => {
   const { t, slot } = await toPayment();
   const { byToken, update } = await import("./db");
-  update(byToken(t)!.ref, { held_until: Date.now() - 1 });
+  await update((await byToken(t))!.ref, { held_until: Date.now() - 1 });
   const other = await start();
   assert.equal((await call(`/bookings/${other}/time`, { slot, callMethod: "phone" })).status, 200);
   assert.equal((await call(`/bookings/${t}/pay`, { method: "test" })).status, 409);
