@@ -111,7 +111,7 @@ export function Hero() {
           <div className="field"><label htmlFor="phone">Mobile or WhatsApp number{must}</label>
             <div className="tel-row">
               <div className="dial"><span aria-hidden="true">+{code}</span>
-                <select aria-label="Country code" value={country} onChange={(e) => { setCountry(e.target.value); setField("phone"); }}>
+                <select aria-label="Country code" autoComplete="off" value={country} onChange={(e) => { setCountry(e.target.value); setField("phone"); }}>
                   {countries.map((c) => <option key={c.id} value={c.id}>{c.name} (+{c.code})</option>)}
                 </select></div>
               <input {...props("phone")} required maxLength={24} type="tel" inputMode="tel" autoComplete="tel" placeholder={phoneExample(code)} />

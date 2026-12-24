@@ -2,50 +2,59 @@ import { callRules, clinic, pkr } from "./clinic";
 
 /** TEXT OF THE MAIN WEBSITE. Have a dentist check the health information before you publish it. */
 
-export const treatmentPages: Record<string, { intro: string; suits: string[]; steps: [string, string][]; after: string }> = {
+/** `search` is the name people look for. It is used in the page heading and in search results. */
+export const treatmentPages: Record<string, { search: string; intro: string; suits: string[]; steps: [string, string][]; after: string }> = {
   checkup: {
+    search: "Dental check-up and cleaning",
     intro: "A check-up finds small problems while they are still small. Cleaning removes hardened plaque that a brush cannot shift.",
     suits: ["It has been six months or more since your last visit", "Your gums bleed when you brush", "You want a second opinion"],
     steps: [["Talk", "You tell us what bothers you and about your health."], ["Look", "We check teeth, gums and bite, and take an X-ray only if it is needed."], ["Clean", "We remove hard deposits and polish the surfaces."], ["Plan", "You leave with a written list of what to do now, later, or not at all."]],
     after: "Teeth can feel sensitive for a day or two after a deep clean.",
   },
   filling: {
+    search: "Tooth filling",
     intro: "A filling repairs a tooth damaged by decay or a chip. We match the material to the colour of your tooth.",
     suits: ["A tooth hurts with sweet, hot or cold food", "You can see or feel a hole", "An old filling has cracked or fallen out"],
     steps: [["Numb", "We numb the area and wait until it works."], ["Clear", "The decayed part is removed."], ["Build", "The filling is placed in layers and hardened with a light."], ["Shape", "We adjust it until your bite feels normal."]],
     after: "Wait for the numbness to go before you eat, so you do not bite your cheek.",
   },
   "root-canal": {
+    search: "Root canal treatment",
     intro: "When the soft centre of a tooth is infected, a root canal cleans it out and seals it, so the tooth can stay.",
     suits: ["Deep or throbbing toothache", "Pain that lingers after hot or cold", "A pimple on the gum near one tooth"],
     steps: [["Check", "An X-ray shows the roots and the infection."], ["Numb", "The tooth is numbed before we start."], ["Clean", "We clean and shape the canals inside the roots."], ["Seal", "The canals are filled. Back teeth often need a crown afterwards."]],
     after: "Some soreness for a few days is common. Call us if pain or swelling gets worse.",
   },
   crown: {
+    search: "Dental crowns and bridges",
     intro: "A crown covers a weak tooth. A bridge fills a gap by holding on to the teeth beside it.",
     suits: ["A tooth is cracked or mostly filling", "You have had a root canal on a back tooth", "One or two teeth in a row are missing"],
     steps: [["Prepare", "We shape the tooth and take a mould or scan."], ["Protect", "You wear a temporary crown while yours is made."], ["Fit", "We check colour and bite with you before fixing it."]],
     after: "Brush and floss around it as usual. The tooth underneath can still decay.",
   },
   implant: {
+    search: "Dental implants",
     intro: "An implant is a small post placed in the jawbone. It holds a new tooth without touching the ones beside it.",
     suits: ["One or more teeth are missing", "A denture feels loose", "You want to leave the neighbouring teeth alone"],
     steps: [["Plan", "A scan shows how much bone there is and where nerves run."], ["Place", "The post goes in under local anaesthetic."], ["Heal", "Bone grows around it, usually over a few months."], ["Finish", "The new tooth is attached to the post."]],
     after: "Smoking and some health conditions slow healing. Tell us about both at your first visit.",
   },
   aligners: {
+    search: "Braces and clear aligners",
     intro: "Braces and clear aligners move teeth slowly into better positions. Which one suits you depends on how far the teeth must move.",
     suits: ["Teeth are crowded, gapped or crossed", "Your bite feels uneven", "You are a teen or an adult. Both can be treated"],
     steps: [["Record", "Photos, X-rays and a scan show the starting point."], ["Choose", "We compare braces and aligners for your case."], ["Move", "Short regular visits keep things on track."], ["Hold", "A retainer keeps the result."]],
     after: "Teeth drift back without a retainer, so plan to wear one for the long term.",
   },
   whitening: {
+    search: "Teeth whitening",
     intro: "Whitening lightens natural teeth. We check for decay and gum problems first, because gel on a sore tooth hurts.",
     suits: ["Tea, coffee or age has darkened your teeth", "Your teeth and gums are healthy", "You are 18 or older"],
     steps: [["Check", "We make sure whitening is safe for you and note your shade."], ["Protect", "Your gums are covered."], ["Whiten", "The gel is applied and removed."], ["Compare", "We check the new shade with you."]],
     after: "Sensitivity usually passes within days. Crowns, veneers and fillings do not change colour.",
   },
   kids: {
+    search: "Children's dentist",
     intro: "First visits are short and friendly. The aim is a child who is happy to come back.",
     suits: ["Your child's first teeth have come through", "You see a brown or white mark on a tooth", "A tooth was knocked in a fall"],
     steps: [["Meet", "Your child sits on your lap or in the chair, whichever is easier."], ["Count", "We count the teeth and look for early decay."], ["Protect", "We may suggest fluoride varnish or sealants."], ["Show", "We show you both how to brush well."]],

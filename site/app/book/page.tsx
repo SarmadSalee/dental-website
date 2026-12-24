@@ -1,6 +1,11 @@
 import { callRules, clinic, faqs, pkr, treatments } from "@clinic/shared";
+import { JsonLd } from "@/components/JsonLd";
+import { crumbsLd, seo } from "@/lib/seo";
 import { Hero } from "@/components/Hero";
 import { AskLink } from "@/components/AskLink";
+
+export const metadata = seo({ title: "Book a dentist consultation online", path: "/book",
+  description: `Speak to a dentist by phone or WhatsApp for ${callRules.minutes} minutes. Pick a time, sign the terms and pay ${pkr(callRules.feePkr)} online. Your confirmation comes by email.` });
 
 const steps = [
   ["Choose a time", "Pick any free slot in the next two weeks, by phone or WhatsApp."],
@@ -11,6 +16,8 @@ const steps = [
 
 export default function Home() {
   return (<div className="landing">
+    <JsonLd data={crumbsLd(["Book a consultation", "/book"])} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }} />
     <Hero />
     <section className="sec" id="how"><div className="wrap">
       <h2>How your consultation is booked</h2>

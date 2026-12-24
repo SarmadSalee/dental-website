@@ -3,12 +3,17 @@ import { bookingLink, callRules, clinic, guides, myths, pkr, reviews, standards,
 import { ToothSection } from "@/components/ToothSection";
 import { ClinicRoom } from "@/components/ClinicRoom";
 import { CallBand } from "@/components/Chrome";
+import { JsonLd } from "@/components/JsonLd";
+import { cities, clinicLd, seo } from "@/lib/seo";
 import { TreatmentIcon } from "@/components/TreatmentIcon";
 
+export const metadata = seo({ title: `Dentist in ${cities}`, path: "/",
+  description: `${clinic.name} explains the problem, your choices and the price before any treatment. See prices, then book a ${callRules.minutes}-minute dentist call for ${pkr(callRules.feePkr)}.` });
+
 export default function Home() {
-  return (<>
+  return (<><JsonLd data={clinicLd} />
     <section className="hero">
-      <div className="say"><p className="eyebrow">Dental clinic in Islamabad</p>
+      <div className="say"><p className="eyebrow">Dental clinic in {cities}</p>
         <h1>A dental clinic that <em>explains</em> before it treats.</h1>
         <p>See the problem, the choices and the price first. Then decide, without pressure.</p>
         <div className="acts"><a className="btn gold" href={bookingLink()}>Book a consultation</a><Link className="btn plain" href="/treatments">See treatments</Link></div></div>
@@ -21,7 +26,7 @@ export default function Home() {
     <section className="sec"><div className="wrap">
       <p className="eyebrow">Treatments and prices</p>
       <h2>What can we help with?</h2>
-      <ul className="index">{treatments.map((t) => <li key={t.id}><Link href={`/treatments/${t.id}`}><i className="card-icon"><TreatmentIcon id={t.id} /></i><b>{t.name}</b><span>{t.detail}</span><em>from {pkr(t.from)}</em></Link></li>)}</ul>
+      <ul className="index">{treatments.map((t) => <li key={t.id}><Link href={`/treatments/${t.id}`}><i className="card-icon"><TreatmentIcon id={t.id} /></i><h3>{t.name}</h3><span>{t.detail}</span><em>from {pkr(t.from)}</em></Link></li>)}</ul>
     </div></section>
 
     <section className="sec tint"><div className="wrap"><p className="eyebrow">Know your tooth</p><h2>See where the trouble starts</h2><p className="lead">Choose a part of the tooth to see what can go wrong there and how we treat it.</p><ToothSection /></div></section>
@@ -33,10 +38,11 @@ export default function Home() {
       <div><p className="eyebrow">Family dentistry</p><h2>Bring the children, and your parents too</h2><p>Book family check-ups on the same day. First visits for children are short, and a parent stays in the room.</p>
         <Link className="btn plain" href="/treatments/kids">See children&apos;s visits</Link></div>
       <svg viewBox="0 0 420 210" role="img" aria-label="Three toothbrushes, two large and one small">
-        {([[60, 1, "#0f5a64"], [190, 1, "#0c363f"], [320, 0.72, "#c39a58"]] as const).map(([x, s, c]) => <g key={x} transform={`translate(${x} ${210 - 200 * s}) scale(${s})`}>
+        {([[60, 1, "#0f5a64"], [190, 1, "#0c363f"], [320, 0.72, "#c39a58"]] as const).map(([x, s, c]) => <g key={x} transform={`translate(${x} ${210 - 200 * s}) scale(${s})`}><g className="brush" style={{ "--i": x / 130 } as React.CSSProperties}>
           <rect x="0" y="0" width="22" height="64" rx="10" fill={c} /><rect x="22" y="8" width="26" height="48" rx="4" fill="#fbfdfd" />
           {[17, 27, 37, 47].map((y) => <path key={y} d={`M24 ${y}H46`} stroke="#c5d7d9" strokeWidth="2.500" />)}
-          <path d="M5 60H17L19 110Q22 150 19 200H3Q0 150 3 110Z" fill={c} /></g>)}
+          <path d="M5 60H17L19 110Q22 150 19 200H3Q0 150 3 110Z" fill={c} /></g>
+          {[[58, 14, 5], [66, 30, 3.5], [60, 46, 4]].map(([fx, fy, r], i) => <circle key={i} className="foam" style={{ "--i": x / 130 + i } as React.CSSProperties} cx={fx} cy={fy} r={r} fill="#fff" stroke="#c5d7d9" opacity="0" />)}</g>)}
       </svg>
     </div></section>
 

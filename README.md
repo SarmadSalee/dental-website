@@ -73,13 +73,20 @@ Copy `.env.example` to `.env`, fill in what you need, and restart the site.
 | `CLINIC_EMAIL` | The clinic's inbox for new bookings |
 | `SAFEPAY_ENV`, `SAFEPAY_PUBLIC_KEY`, `SAFEPAY_SECRET_KEY` | Card payments. Start with `sandbox`, make one full test payment, then use `production`. |
 | `BANK_NAME`, `BANK_TITLE`, `BANK_IBAN` | Bank transfer |
-| `PUBLIC_URL`, `MAIN_SITE_URL` | The https address of the site when it is live |
+| `PUBLIC_URL`, `MAIN_SITE_URL` | The https address of the site when it is live. Search results and share previews use it, so set it before `npm run build`. |
+| `GOOGLE_SITE_VERIFICATION` | The code from Google Search Console that proves the site is yours |
 
 ## Put it online
 
 The site needs a server that keeps its disk, such as a VPS, because bookings are stored in a file. Run `npm run build`, then `npm start`. The website runs on port 3001 behind your https proxy, and the API listens only on the same machine.
 
 On a public address, test payments are off, and the API refuses to start without email and a way to take payment.
+
+## Search engines and sharing
+
+Each page has its own title, description, share image and structured data, made from the files in `shared/src`. The sitemap is at `/sitemap.xml`. Example phone numbers, emails and addresses are left out of the structured data, and the dentists page is kept out of search until you replace the placeholder names.
+
+After going live, add the site to [Google Search Console](https://search.google.com/search-console) and submit the sitemap.
 
 ## Keep patient data private
 

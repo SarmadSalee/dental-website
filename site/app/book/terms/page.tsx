@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { clinic, terms, termsVersion } from "@clinic/shared";
 
-export const metadata: Metadata = { title: `Terms and conditions | ${clinic.name}` };
+import { seo } from "@/lib/seo";
+export const metadata = seo({ title: "Terms and conditions", path: "/book/terms", description: `The terms for a dental consultation booked with ${clinic.name}: fees, refunds, moving a call, and how we use your information.` });
 
 export default function Terms() {
   return (<div className="landing"><div className="wrap"><article className="legal">

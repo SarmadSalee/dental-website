@@ -64,7 +64,7 @@ export function ToothChart({ value, onToggle }: { value: number[]; onToggle: (n:
         {teeth.map((t, i) => {
           const on = value.includes(t.n), kind = t.n % 10;
           return (
-            <g key={t.n} ref={(el) => { refs.current[i] = el; }} className="tooth" role="checkbox" aria-checked={on} aria-label={toothName(t.n)}
+            <g key={t.n} ref={(el) => { refs.current[i] = el; }} className="tooth" style={{ "--i": i } as React.CSSProperties} role="checkbox" aria-checked={on} aria-label={toothName(t.n)}
               tabIndex={i === tab ? 0 : -1} transform={`translate(${f(t.x)} ${f(t.y)})`}
               onClick={() => { setTab(i); onToggle(t.n); }}
               onMouseEnter={() => setOver(t.n)} onMouseLeave={() => setOver(null)} onFocus={() => setOver(t.n)} onBlur={() => setOver(null)}

@@ -13,11 +13,13 @@ export const clinic = {
   whatsapp: "923000000000",
   email: "hello@example.com",
   hoursText: "Monday to Saturday, 9 am to 7 pm",
+  /** The same hours for search engines. Change both together. */
+  hours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "19:00" },
   /** City emergency number shown in the urgent-care notice. */
   emergencyNumber: "1122",
   locations: [
-    { id: "city", name: "City clinic", address: "Street address, Islamabad" },
-    { id: "south", name: "South clinic", address: "Street address, Rawalpindi" },
+    { id: "city", name: "City clinic", city: "Islamabad", address: "Street address, Islamabad" },
+    { id: "south", name: "South clinic", city: "Rawalpindi", address: "Street address, Rawalpindi" },
   ],
 } as const;
 

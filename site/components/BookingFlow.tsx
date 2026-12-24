@@ -87,7 +87,7 @@ export function BookingFlow({ token }: { token: string }) {
     {at >= 0 && <ol className="track" aria-label="Booking steps">{track.map(([k, label], i) =>
       <li key={k} className={`${i < at || shown === "confirmed" ? "done" : i === at ? "now" : ""}${i > 1 ? " late" : ""}`} aria-current={i === at ? "step" : undefined}><bdi>{label}</bdi></li>)}</ol>}
     <div className="booking">
-      <div className="sheet" ref={top}>
+      <div className="sheet" ref={top} key={shown}>
         {checking && b.step === "payment" ? <><h1 tabIndex={-1}>Checking your payment</h1><p className="lead" role="status">This can take up to half a minute. Please keep this page open.</p></>
           : shown === "time" ? <TimeStep {...p} />
           : shown === "terms" ? <TermsStep {...p} />
@@ -206,7 +206,8 @@ const Waiting = ({ b }: { b: BookingView }) => (<><h1 tabIndex={-1}>We are check
 const Released = () => (<><h1 tabIndex={-1}>This consultation is not booked</h1><p className="lead">We could not find your transfer, so the time was released. If you sent it, call {clinic.phone} with your bank receipt.</p>
   <Link className="btn" href="/book#form">Book a new consultation</Link></>);
 
-const Confirmed = ({ b, path }: { b: BookingView; path: string }) => (<><h1 tabIndex={-1}>Your consultation is booked</h1>
+const Confirmed = ({ b, path }: { b: BookingView; path: string }) => (<><svg className="done-mark" viewBox="0 0 64 64" aria-hidden="true"><circle pathLength={1} cx="32" cy="32" r="29" /><path pathLength={1} d="m20 33 8.500 8.500L45 24" /></svg>
+  <h1 tabIndex={-1}>Your consultation is booked</h1>
   <p className="lead">A dentist will {b.callMethod === "whatsapp" ? "call you on WhatsApp" : "phone you"} on {b.phone}, {formatSlot(b.slot!, tz)}.</p>
   <p>We are emailing the details to {b.email} and to the clinic.</p>
   <div className="acts"><a className="btn" href={`/api${path}/calendar.ics`}>Add to calendar</a><a className="btn plain" href={`/api${path}/signed-terms.pdf`}>Download signed terms</a></div>

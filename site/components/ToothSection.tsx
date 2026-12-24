@@ -33,14 +33,14 @@ export function ToothSection() {
         {toothParts.map((p) => { const a = pins[p.id]; return (
           <g key={p.id} className={`pin${on === p.id ? " on" : ""}`} role="button" tabIndex={0} aria-pressed={on === p.id} aria-label={p.name} onClick={() => setOn(p.id)}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOn(p.id); } }}>
-            <path d={`M${a.x} ${a.y}L${a.lx} ${a.ly}`} /><circle cx={a.x} cy={a.y} r="4.500" />
+            <path pathLength={1} d={`M${a.x} ${a.y}L${a.lx} ${a.ly}`} /><circle cx={a.x} cy={a.y} r="4.500" />
             <rect x={a.lx - 46} y={a.ly - 18} width="92" height="36" rx="6" /><text x={a.lx} y={a.ly}>{p.name}</text>
           </g>); })}
       </svg>
-      <div className="about" aria-live="polite">
+      <div className="about" aria-live="polite"><div key={on}>
         <h3>{part.name}</h3><p>{part.what}</p>
         <p><b>What you might notice:</b> {part.sign.charAt(0).toLowerCase() + part.sign.slice(1)}.</p>
         <Link href={`/treatments/${part.treatment}`}>See {treatmentName(part.treatment).toLowerCase()}</Link>
-      </div>
+      </div></div>
     </div>);
 }
