@@ -1,0 +1,32 @@
+# Packages and builds
+node_modules/
+.next/
+out/
+dist/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Private: keys and passwords
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private: patient bookings, signatures and saved emails
+data/
+outbox/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.eml
+
+# Logs, editors and system files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

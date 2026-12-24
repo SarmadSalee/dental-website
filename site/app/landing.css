@@ -1,0 +1,159 @@
+/* Booking pages (/book). Colours, type, buttons, cards and lists come from globals.css. */
+.landing { --field: #8d8471; --bad: #a80f2b; }
+.landing h1 { font-size: clamp(2.3rem, 4vw, 3.4rem); line-height: 1.1; }
+:where(.landing) :is(button, input, select, textarea) { font: inherit; color: inherit; }
+.landing .btn.plain:not(:hover) { color: var(--ink); }
+
+/* Opening: tooth chart and form */
+.landing .start { background: var(--deep); color: #fff; padding-block: 48px 64px; }
+.landing .start .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); column-gap: clamp(28px, 5vw, 76px); grid-template-areas: "say form" "mouth form"; grid-template-rows: auto 1fr; }
+.landing .say { grid-area: say; }
+.landing .say p { font-size: 1.18rem; max-width: 34em; margin-top: 18px; color: #e1d9cb; }
+.landing .tochart { display: none; }
+.landing .mouth { grid-area: mouth; margin-top: 28px; scroll-margin-top: 102px; }
+.landing .mouth svg { display: block; width: 100%; max-width: 540px; height: auto; overflow: visible; margin-inline: auto; }
+.landing .mouth .hint { text-align: center; min-height: 1.6em; margin-top: 10px; color: #e1d9cb; }
+.landing .tooth { cursor: pointer; outline: none; }
+.landing .tooth .crown { fill: var(--enamel); stroke: #b9ab90; stroke-width: 1.2; transition: fill .15s; }
+.landing .tooth .groove { fill: none; stroke: #cfc3ab; stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.landing .tooth text { font: 700 11px var(--text); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.landing .tooth:hover .crown { fill: #f3e3c6; }
+.landing .tooth:focus-visible .crown { stroke: var(--brass-bright); stroke-width: 4; }
+.landing .tooth[aria-checked="true"] .crown { fill: var(--brass); stroke: var(--brass-bright); }
+.landing .gumline { fill: none; stroke: #2e2921; stroke-width: 58; stroke-linecap: round; }
+.landing .side { font: 400 14px var(--text); fill: #c9bfad; }
+
+/* Forms */
+.landing .panel { grid-area: form; align-self: start; background: var(--enamel); color: var(--ink); padding: 30px clamp(20px, 2.4vw, 32px) 32px; border-radius: var(--radius); }
+.landing .panel h2 { font-size: 1.75rem; }
+.landing .panel > p { margin-top: 6px; color: var(--ink-soft); }
+.landing .panel .btn { width: 100%; }
+.landing form { display: grid; gap: 16px; margin: 0; }
+.landing .panel form { margin-top: 20px; }
+.landing .field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.landing .field label, .landing .legend { font-weight: 600; font-size: 1rem; line-height: 1.35; padding: 0; }
+.landing .field input, .landing .field select, .landing .field textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--field); border-radius: 12px; background: #fff; }
+.landing .field select { appearance: none; padding-right: 38px; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23161512' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.landing .field textarea { min-height: 84px; resize: vertical; display: block; }
+.landing .field input::placeholder { color: #756e61; }
+.landing .field input:focus, .landing .field select:focus, .landing .field textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+.landing .field [aria-invalid="true"] { border-color: var(--bad); border-width: 2px; }
+.landing .err { color: var(--bad); font-size: .97rem; line-height: 1.4; font-weight: 600; }
+.landing .tel-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; }
+.landing .dial { position: relative; }
+.landing .dial span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+/* The list shows country names; the closed box shows only the code. */
+.landing .dial select { color: transparent; cursor: pointer; padding-inline: 14px 30px; background-position: right 12px center; }
+.landing .dial option { color: var(--ink); background: #fff; }
+.landing .must { color: var(--bad); }
+.landing .must-note { color: var(--ink-soft); font-size: .92rem; margin-bottom: -6px; }
+.landing .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.landing .trap { position: absolute; left: -9999px; }
+.landing .marks { display: flex; flex-wrap: wrap; gap: 8px; }
+.landing .mark { border: 0; background: var(--deep); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: .92rem; line-height: 1.3; cursor: pointer; min-height: 40px; }
+.landing .mark:hover { background: var(--blue); }
+.landing .linkish { border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; cursor: pointer; }
+.landing fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+/* Below the form */
+.landing .rates table { width: 100%; border-collapse: collapse; margin-top: 34px; }
+.landing .rates th { text-align: left; font-weight: 600; color: var(--ink-soft); padding: 10px 16px 10px 0; }
+.landing .rates td { border-top: 1px solid var(--rule); padding: 17px 16px 17px 0; vertical-align: baseline; }
+.landing .rates .n { font: 400 1.25rem/1.25 var(--display); width: 27%; }
+.landing .rates .p { white-space: nowrap; font-weight: 700; }
+.landing .rates td:last-child, .landing .rates th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.landing .rates .a a { font-weight: 600; }
+.landing .urgent { background: var(--deep); color: #fff; }
+.landing .urgent .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px 64px; align-items: center; padding-block: 60px; }
+.landing .urgent h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.landing .urgent ul { margin: 0; padding-left: 1.2em; font-size: 1.125rem; }
+.landing .urgent li::marker { color: var(--brass); }
+.landing .urgent li + li { margin-top: 8px; }
+.landing .urgent p { margin-top: 14px; font-size: 1.125rem; color: #e1d9cb; }
+.landing .urgent a { color: var(--brass-bright); font-weight: 700; }
+.landing .start :focus-visible, .landing .urgent :focus-visible { outline-color: var(--brass-bright); }
+.landing .panel :focus-visible { outline-color: var(--blue); }
+.landing .legal { max-width: 720px; padding-block: 56px 88px; }
+.landing .legal section { margin-top: 28px; }
+.landing .legal section p { margin-top: 6px; color: var(--ink-soft); }
+
+/* Booking steps */
+.landing.book { min-height: calc(100vh - 82px); padding-block: 40px 88px; }
+.landing .track { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 30px; padding: 0; }
+.landing .track li { border-top: 3px solid var(--line); padding-top: 9px; color: var(--ink-soft); line-height: 1.3; }
+.landing .track li.done { border-color: var(--ink); color: var(--ink); }
+.landing .track li.now { border-color: var(--brass); color: var(--ink); font-weight: 700; }
+.landing .booking { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+.landing .sheet { background: var(--enamel); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3.4vw, 44px); }
+.landing .sheet h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.landing .sheet h1:focus { outline: none; }
+.landing .sheet .lead { margin: 10px 0 26px; }
+.landing .sheet form { gap: 26px; }
+.landing .sum { padding-top: 8px; }
+.landing .sum dl { margin: 16px 0 0; }
+.landing .sum dt { color: var(--ink-soft); font-size: .92rem; }
+.landing .sum dd { margin: 0 0 14px; overflow-wrap: anywhere; }
+.landing .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 12px; margin: 6px -4px 0; }
+.landing .pick { position: relative; }
+.landing .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.landing .pick span { display: block; text-align: center; border: 1.5px solid var(--field); border-radius: 12px; padding: 12px 10px; line-height: 1.25; background: #fff; }
+.landing .pick b { display: block; font: 400 1.3rem/1.2 var(--display); }
+.landing .pick input:hover + span { border-color: var(--ink); }
+.landing .pick input:checked + span { background: var(--deep); border-color: var(--deep); color: var(--brass-bright); }
+.landing .pick input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.landing .pick input:disabled { cursor: default; }
+.landing .pick input:disabled + span { color: #756e61; background: var(--gum-light); border-color: var(--line); text-decoration: line-through; }
+.landing .days .pick { flex: 0 0 76px; }
+.landing .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 10px; }
+.landing .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.landing .scroll { max-height: 400px; overflow-y: auto; border: 1.5px solid var(--field); border-radius: 12px; background: #fff; padding: 6px 22px 22px; }
+.landing .scroll h2 { font-size: 1.15rem; margin-top: 18px; line-height: 1.3; letter-spacing: 0; }
+.landing .scroll p { margin-top: 3px; color: var(--ink-soft); }
+.landing .tick { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; cursor: pointer; }
+.landing .tick input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--deep); }
+.landing .pad { border: 1.5px solid var(--field); border-radius: 12px; position: relative; background: #fff; margin-top: 10px; overflow: hidden; }
+.landing .pad canvas { display: block; width: 100%; height: 200px; touch-action: none; cursor: crosshair; }
+.landing .pad::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 46px; border-top: 1.5px solid var(--rule); pointer-events: none; }
+.landing .pad .typed { height: 200px; display: flex; align-items: flex-end; padding: 0 30px 44px; font: 400 clamp(2.2rem, 7vw, 3.6rem)/1 "Caveat", cursive; overflow: hidden; white-space: nowrap; }
+.landing .padbar { display: flex; justify-content: space-between; align-items: center; gap: 0 12px; flex-wrap: wrap; margin-top: 6px; }
+.landing .ways { display: grid; gap: 10px; }
+.landing .way { border: 1.5px solid var(--field); border-radius: 12px; background: #fff; }
+.landing .way:has(> label input:checked) { border-color: var(--deep); box-shadow: inset 0 0 0 1px var(--deep); }
+.landing .way > label { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 16px 18px; cursor: pointer; }
+.landing .way input[type="radio"] { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--deep); }
+.landing .way b { display: block; }
+.landing .way .more { padding: 0 18px 20px 56px; display: grid; gap: 14px; }
+.landing .way .more dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 16px; }
+.landing .way .more dt { color: var(--ink-soft); }
+.landing .way .more dd { margin: 0; overflow-wrap: anywhere; }
+.landing .testbar { background: var(--mist); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; margin-bottom: 22px; }
+.landing .total { display: flex; justify-content: space-between; font: 400 1.4rem/1.2 var(--display); border-top: 1px solid var(--line); padding-top: 18px; }
+.landing .next { margin: 28px 0 0; padding-left: 1.2em; }
+.landing .next li + li { margin-top: 8px; }
+
+@media (max-width: 960px) {
+  .landing .start { padding-block: 36px 48px; }
+  .landing .start .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "form" "mouth"; grid-template-rows: none; }
+  .landing .panel { margin-top: 28px; }
+  .landing .tochart { display: block; }
+  .landing .mouth { margin-top: 40px; }
+  .landing .booking, .landing .urgent .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .landing .rates thead { position: absolute; left: -9999px; }
+  .landing .rates table, .landing .rates tbody { display: block; }
+  .landing .rates tr { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--rule); padding: 16px 0; gap: 2px 14px; }
+  .landing .rates td, .landing .rates td:last-child { border: 0; padding: 0; width: auto; text-align: left; }
+  .landing .rates .n { width: auto; }
+  .landing .rates .d { grid-column: 1 / -1; grid-row: 2; }
+  .landing .rates .d, .landing .rates .v { color: var(--ink-soft); }
+  .landing .rates td.a { text-align: right; }
+  .landing.book { padding-block: 26px 64px; }
+  .landing .track { gap: 5px; margin-bottom: 22px; }
+  .landing .track li { font-size: 0; padding: 0; }
+  .landing .track li.now { font-size: 1rem; padding-top: 8px; white-space: nowrap; }
+  .landing .track li.late { direction: rtl; }
+  .landing .way .more { padding-left: 18px; }
+  .landing .sheet .btn { width: 100%; }
+}
+@media (max-width: 400px) { .landing .two { grid-template-columns: 1fr; } }

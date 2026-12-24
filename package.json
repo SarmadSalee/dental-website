@@ -1,0 +1,24 @@
+{
+  "name": "dental-landing",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "shared",
+    "api",
+    "site"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,site -c blue,green \"npm run dev -w api\" \"npm run dev -w site\"",
+    "build": "npm run typecheck && npm run build -w site",
+    "start": "concurrently -k -n api,site -c blue,green \"npm run start -w api\" \"npm run start -w site\"",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w site",
+    "test": "npm run test -w api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "typescript": "^5.9.0"
+  }
+}
